@@ -8,6 +8,7 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 @RestController
 @RequestMapping(path = "/exception")
@@ -31,5 +32,14 @@ public class ExceptionTestingController {
                     .badRequest()
                     .body(e.getMessage());
         }
+    }
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<String> handleTypeMismatch(
+            MethodArgumentTypeMismatchException e) {
+
+        return ResponseEntity
+                .badRequest()
+                .body("Invalid input: " + e.getName()
+                        + " must be an integer");
     }
 }
